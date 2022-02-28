@@ -6,10 +6,16 @@ export BROWSERTEST_OUTPUT_DIRECTORY="/var/www/html/sites/simpletest"
 
 if [ ! -f dependencies_updated ]
 then
-  ./update-dependencies.sh $1
+  ./update-dependencies.sh $1 $2
 fi
 
 robo override:phpunit-config $1
 
-timeout 60m sudo -E -u www-data robo test:coverage $1 /tmp/artifacts || true
+mkdir -p artifacts/coverage-xml
+mkdir -p artifacts/coverage-html
+chmod -R 777 artifacts
+
+export SYMFONY_DEPRECATIONS_HELPER=disabled
+
+sudo -E -u www-data robo test:coverage $1 artifacts || true
 tar czf artifacts/coverage.tar.gz -C artifacts coverage-html coverage-xml

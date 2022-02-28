@@ -372,9 +372,8 @@ class RoboFile extends \Robo\Tasks
   public function testCoverage($module, $report_output_path)
   {
     $this->phpUnit($module)
-      ->option('coverage-xml', $report_output_path . '/coverage-xml')
       ->option('coverage-html', $report_output_path . '/coverage-html')
-      ->option('testsuite', 'nonfunctional')
+      ->option('coverage-clover', $report_output_path . '/coverage.xml')
       ->run();
   }
 
