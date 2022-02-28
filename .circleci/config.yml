@@ -285,6 +285,6 @@ workflows:
               core-version: [ 8 ]
           requires:
             - update-dependencies-<< matrix.core-version >>
-     - run-code-coverage:
+      - run-code-coverage:
          requires:
-           - update-dependencies
+           - update-dependencies-8
