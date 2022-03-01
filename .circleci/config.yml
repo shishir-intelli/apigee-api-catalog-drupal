@@ -193,16 +193,12 @@ code_coverage: &code_coverage
         name: Set up and inspect code coverage
         working_directory: /var/www/html
         command: |
-          set -e
-          vendor/bin/phpunit -c core --group apigee_api_catalog --testsuite functional | circleci tests split --split-by=timings
-
-#          cp ./modules/apigee_api_catalog/.circleci/update-dependencies.sh /var/www/html
-#          cp ./modules/apigee_api_catalog/.circleci/code-coverage-stats.sh /var/www/html
-#          circleci tests glob "src/integration-test/**/*.groovy" | circleci tests split --split-by=timings
-#          ./code-coverage-stats.sh apigee_api_catalog 8
-#          curl -Os https://uploader.codecov.io/latest/linux/codecov
-#          chmod +x codecov
-#          ./codecov
+          cp ./modules/apigee_api_catalog/.circleci/update-dependencies.sh /var/www/html
+          cp ./modules/apigee_api_catalog/.circleci/code-coverage-stats.sh /var/www/html
+          ./code-coverage-stats.sh apigee_api_catalog 8
+          curl -Os https://uploader.codecov.io/latest/linux/codecov
+          chmod +x codecov
+          ./codecov
     - store_test_results:
         path: /var/www/html/artifacts
     - store_artifacts:
