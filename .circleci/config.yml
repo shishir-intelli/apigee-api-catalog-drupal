@@ -194,9 +194,8 @@ code_coverage: &code_coverage
         working_directory: /var/www/html
         command: |
           set -e
-          TEST_FILES=$(circleci tests glob "tests/**/*.php" | circleci tests split --split-by=timings)
-          mkdir -p test-results
-          vendor/bin/phpunit -c core --group apigee_api_catalog --testsuite functional --debug --verbose
+          TEST_FILES=$(circleci tests glob "./tests/src/**/*.php"  | circleci tests split --split-by=timings)
+          vendor/bin/phpunit -c core --group apigee_api_catalog --testsuite functional $TEST_FILES
 
 #          cp ./modules/apigee_api_catalog/.circleci/update-dependencies.sh /var/www/html
 #          cp ./modules/apigee_api_catalog/.circleci/code-coverage-stats.sh /var/www/html
