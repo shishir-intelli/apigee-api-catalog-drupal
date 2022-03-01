@@ -14,7 +14,6 @@ robo override:phpunit-config $1
 mkdir -p artifacts/coverage-xml
 mkdir -p artifacts/coverage-html
 chmod -R 777 artifacts
-chmod -R 777 /var/www/html/sites/simpletest
 
 export SYMFONY_DEPRECATIONS_HELPER=disabled
 

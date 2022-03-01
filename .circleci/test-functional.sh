@@ -18,4 +18,4 @@ robo override:phpunit-config $1
 robo do:extra $2
 export SYMFONY_DEPRECATIONS_HELPER=disabled
 
-sudo -E -u www-data vendor/bin/phpunit --debug --verbose --log-junit /tmp/artifacts/phpunit/phpunit.xml -c core --group $1 --testsuite functional | circleci tests split --split-by=timings
+sudo -E -u www-data vendor/bin/phpunit --debug --verbose --log-junit /tmp/artifacts/phpunit/phpunit.xml -c core --group $1 --coverage-html artifacts/coverage-html --coverage-clover artifacts/coverage.xml --testsuite functional | circleci tests split --split-by=timings
