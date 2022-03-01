@@ -26,6 +26,8 @@ defaults: &defaults
       environment:
         MYSQL_ALLOW_EMPTY_PASSWORD: 1
 
+  parallelism: 4
+
     # Specify service dependencies here if necessary
     # CircleCI maintains a library of pre-built images
     # documented at https://circleci.com/docs/2.0/circleci-images/
@@ -191,12 +193,18 @@ code_coverage: &code_coverage
         name: Set up and inspect code coverage
         working_directory: /var/www/html
         command: |
-          cp ./modules/apigee_api_catalog/.circleci/update-dependencies.sh /var/www/html
-          cp ./modules/apigee_api_catalog/.circleci/code-coverage-stats.sh /var/www/html
-          ./code-coverage-stats.sh apigee_api_catalog 8
-          curl -Os https://uploader.codecov.io/latest/linux/codecov
-          chmod +x codecov
-          ./codecov
+          set -e
+          TEST_FILES=$(circleci tests glob "tests/**/*.php" | circleci tests split --split-by=timings)
+          mkdir -p test-results
+          vendor/bin/phpunit -c core --group apigee_api_catalog --testsuite functional --debug --verbose
+
+#          cp ./modules/apigee_api_catalog/.circleci/update-dependencies.sh /var/www/html
+#          cp ./modules/apigee_api_catalog/.circleci/code-coverage-stats.sh /var/www/html
+#          circleci tests glob "src/integration-test/**/*.groovy" | circleci tests split --split-by=timings
+#          ./code-coverage-stats.sh apigee_api_catalog 8
+#          curl -Os https://uploader.codecov.io/latest/linux/codecov
+#          chmod +x codecov
+#          ./codecov
     - store_test_results:
         path: /var/www/html/artifacts
     - store_artifacts:
