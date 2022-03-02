@@ -2,8 +2,8 @@
 
 # CI test-functional.sh hook implementation.
 
-export SIMPLETEST_BASE_URL="http://localhost"
-export SIMPLETEST_DB="sqlite://localhost//tmp/drupal.sqlite"
+export SIMPLETEST_BASE_URL="http://127.0.0.1"
+export SIMPLETEST_DB="sqlite://127.0.0.1//tmp/drupal.sqlite"
 export BROWSERTEST_OUTPUT_DIRECTORY="/var/www/html/sites/simpletest"
 
 if [ ! -f dependencies_updated ]
@@ -15,6 +15,13 @@ fi
 apache2-foreground&
 
 robo override:phpunit-config $1
+
+mkdir -p artifacts/coverage-xml
+mkdir -p artifacts/coverage-html
+mkdir -p sites/simpletest
+chmod -R 777 artifacts
+chmod -R 777 sites/simpletest
+
 robo do:extra $2
 export SYMFONY_DEPRECATIONS_HELPER=disabled
 

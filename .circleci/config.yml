@@ -26,7 +26,6 @@ defaults: &defaults
       environment:
         MYSQL_ALLOW_EMPTY_PASSWORD: 1
 
-  parallelism: 4
 
     # Specify service dependencies here if necessary
     # CircleCI maintains a library of pre-built images
@@ -116,6 +115,7 @@ unit_kernel_tests: &unit_kernel_tests
 # hook.
 functional_tests: &functional_tests
   <<: *defaults
+  parallelism: 10
   steps:
     - run: rm -rf /var/www/html/core
 

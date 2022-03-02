@@ -1,7 +1,7 @@
 #!/bin/bash -ex
 
-export SIMPLETEST_BASE_URL="http://localhost"
-export SIMPLETEST_DB="sqlite://localhost//tmp/drupal.sqlite"
+export SIMPLETEST_BASE_URL="http://127.0.0.1"
+export SIMPLETEST_DB="sqlite://127.0.0.1//tmp/drupal.sqlite"
 export BROWSERTEST_OUTPUT_DIRECTORY="/var/www/html/sites/simpletest"
 
 if [ ! -f dependencies_updated ]
