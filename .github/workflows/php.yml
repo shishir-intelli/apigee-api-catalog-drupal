@@ -107,20 +107,12 @@ jobs:
     - name: "PHPUnit unit"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit --coverage-clover drupal/coverage.xml
-    - uses: actions/upload-artifact@v2
-      with:
-        name: unit-coverage
-        path: drupal/coverage.xml
+        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit --coverage-clover=coverage.xml
 
     - name: "PHPUnit kernel"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover coverage2.xml
-    - uses: actions/upload-artifact@v2
-      with:
-        name: kernel-coverage
-        path: drupal/coverage2.xml
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover=coverage.xml
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -150,8 +142,8 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: ./coverage.xml,./coverage2.xml
-        flags: flag-${{ matrix.php-version }}-${{ matrix.drupal-core }}
+        files: ./coverage.xml
+        flags: tests
         name: codecov-umbrella
         fail_ci_if_error: true
         verbose: true
