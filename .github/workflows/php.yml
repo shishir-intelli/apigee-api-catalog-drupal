@@ -12,7 +12,7 @@ env:
   BROWSERTEST_OUTPUT_DIRECTORY: "sites/simpletest/browser_output"
   BROWSERTEST_OUTPUT_BASE_URL: ""
   MINK_DRIVER_ARGS_WEBDRIVER: '["chrome", { "chromeOptions": { "w3c": false } }, "http://127.0.0.1:9515/wd/hub"]'
-  
+  CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 on:
   push:
   pull_request_target:
@@ -108,11 +108,19 @@ jobs:
       run: |
         cd drupal
         vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit
+    - uses: actions/upload-artifact@v2
+      with:
+        name: unit-coverage
+        path: coverage/coverage1.xml
 
     - name: "PHPUnit kernel"
       run: |
         cd drupal
         vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel
+    - uses: actions/upload-artifact@v2
+      with:
+        name: kernel-coverage
+        path: coverage/coverage2.xml
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -139,10 +147,11 @@ jobs:
         path: drupal/sites/simpletest/browser_output/*
 
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v2
+      uses: codecov/codecov-action@v3
       with:
-          fail_ci_if_error: true
-          files: ./coverage.xml
-          flags: unittests
-          name: codecov-umbrella
-          verbose: true
+        token: ${{ secrets.CODECOV_TOKEN }}
+        files: ./coverage/coverage1.xml,./coverage/coverage2.xml
+        flags: flag-${{ matrix.php-version }}-${{ matrix.drupal-core }}
+        name: codecov-umbrella
+        fail_ci_if_error: true
+        verbose: true
