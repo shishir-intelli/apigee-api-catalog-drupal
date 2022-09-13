@@ -107,11 +107,11 @@ jobs:
     - name: "PHPUnit unit"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit --coverage-clover coverage.xml
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit --coverage-clover drupal/coverage.xml
     - uses: actions/upload-artifact@v2
       with:
         name: unit-coverage
-        path: ./coverage.xml
+        path: drupal/coverage.xml
 
     - name: "PHPUnit kernel"
       run: |
@@ -120,7 +120,7 @@ jobs:
     - uses: actions/upload-artifact@v2
       with:
         name: kernel-coverage
-        path: ./coverage2.xml
+        path: drupal/coverage2.xml
 
     - uses: nanasess/setup-chromedriver@v1
 
