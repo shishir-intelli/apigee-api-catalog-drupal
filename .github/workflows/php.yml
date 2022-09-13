@@ -107,13 +107,16 @@ jobs:
     - name: "PHPUnit unit"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit --coverage-clover drupal/sites/simpletest/browser_output/coverage_unit.xml
+        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit
         ls -l
+        cd sites
 
     - name: "PHPUnit kernel"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover drupal/sites/simpletest/browser_output/coverage_kernel.xml
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover sites/simpletest/browser_output/coverage_kernel.xml
+        ls -l
+        cd sites/simpletest/browser_output
         ls -l
 
     - uses: nanasess/setup-chromedriver@v1
@@ -126,13 +129,13 @@ jobs:
     - name: "PHPUnit functional javascript"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional-javascript --coverage-clover drupal/sites/simpletest/browser_output/coverage_funjs.xml
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional-javascript --coverage-clover sites/simpletest/browser_output/coverage_funjs.xml
         ls -l
 
     - name: "PHPUnit functional"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional --coverage-clover drupal/sites/simpletest/browser_output/coverage_fun.xml
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional --coverage-clover sites/simpletest/browser_output/coverage_fun.xml
         ls -l
 
     - name: Artifacts
