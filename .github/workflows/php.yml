@@ -111,7 +111,7 @@ jobs:
     - uses: actions/upload-artifact@v2
       with:
         name: unit-coverage
-        path: coverage.xml
+        path: ./coverage.xml
 
     - name: "PHPUnit kernel"
       run: |
@@ -120,7 +120,7 @@ jobs:
     - uses: actions/upload-artifact@v2
       with:
         name: kernel-coverage
-        path: coverage2.xml
+        path: ./coverage2.xml
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -150,7 +150,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: ./coverage1.xml,./coverage2.xml
+        files: ./coverage.xml,./coverage2.xml
         flags: flag-${{ matrix.php-version }}-${{ matrix.drupal-core }}
         name: codecov-umbrella
         fail_ci_if_error: true
