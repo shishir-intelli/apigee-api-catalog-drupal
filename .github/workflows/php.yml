@@ -107,7 +107,7 @@ jobs:
     - name: "PHPUnit unit"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit --junitxml=junit/test-results.xml --cov=src --cov-report=xml
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit --cov=src --cov-report=xml
     - uses: actions/upload-artifact@v2
       with:
         name: unit-coverage
