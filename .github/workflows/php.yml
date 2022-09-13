@@ -107,12 +107,12 @@ jobs:
     - name: "PHPUnit unit"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit --coverage-clover=coverage.xml
+        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit --coverage-clover drupal/sites/simpletest/browser_output/coverage.xml
 
     - name: "PHPUnit kernel"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover=coverage.xml
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover drupal/sites/simpletest/browser_output/coverage.xml
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -142,7 +142,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: ./coverage.xml
+        files: drupal/sites/simpletest/browser_output/coverage.xml
         flags: tests
         name: codecov-umbrella
         fail_ci_if_error: true
