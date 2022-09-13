@@ -107,11 +107,11 @@ jobs:
     - name: "PHPUnit unit"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite unit --junitxml=junit/test-results.xml --cov=src --cov-report=xml
     - uses: actions/upload-artifact@v2
       with:
         name: unit-coverage
-        path: coverage/coverage1.xml
+        path: ./coverage1.xml
 
     - name: "PHPUnit kernel"
       run: |
@@ -120,7 +120,7 @@ jobs:
     - uses: actions/upload-artifact@v2
       with:
         name: kernel-coverage
-        path: coverage/coverage2.xml
+        path: ./coverage2.xml
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -150,7 +150,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: ./coverage/coverage1.xml,./coverage/coverage2.xml
+        files: ./coverage1.xml,./coverage2.xml
         flags: flag-${{ matrix.php-version }}-${{ matrix.drupal-core }}
         name: codecov-umbrella
         fail_ci_if_error: true
