@@ -107,17 +107,13 @@ jobs:
     - name: "PHPUnit unit"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit
+        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit --coverage-clover coverage_unit.xml
         ls -l
-        cd sites
 
     - name: "PHPUnit kernel"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover sites/simpletest/browser_output/coverage_kernel.xml
-        ls -l
-        cd sites/simpletest/browser_output
-        ls -l
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover coverage_kernel.xml
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -129,14 +125,12 @@ jobs:
     - name: "PHPUnit functional javascript"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional-javascript --coverage-clover sites/simpletest/browser_output/coverage_funjs.xml
-        ls -l
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional-javascript --coverage-clover coverage_funjs.xml
 
     - name: "PHPUnit functional"
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional --coverage-clover sites/simpletest/browser_output/coverage_fun.xml
-        ls -l
+        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional --coverage-clover coverage_fun.xml
 
     - name: Artifacts
       if: failure()
@@ -149,7 +143,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: drupal/sites/simpletest/browser_output/coverage_unit.xml,drupal/sites/simpletest/browser_output/coverage_kernel.xml,drupal/sites/simpletest/browser_output/coverage_funjs.xml,drupal/sites/simpletest/browser_output/coverage_fun.xml
+        files: drupal/coverage_unit.xml,drupal/coverage_kernel.xml,drupal/coverage_funjs.xml,drupal/coverage_fun.xml
         flags: tests
         name: codecov-umbrella
         fail_ci_if_error: true
