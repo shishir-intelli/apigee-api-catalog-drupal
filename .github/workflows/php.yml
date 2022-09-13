@@ -138,12 +138,11 @@ jobs:
         name: browser-output-${{ matrix.php-version }}-${{ matrix.drupal-core }}-artifact
         path: drupal/sites/simpletest/browser_output/*
 
-    - name: Upload Code Coverage to Codecov
-      uses: codecov/codecov-action@v3.1.0
+    - name: Upload coverage to Codecov
+      uses: codecov/codecov-action@v2
       with:
-        token: ${{ secrets.CODECOV_TOKEN }}
-        file: ./coverage.xml
-        flags: unit_tests
-        name: codecov-umbrella
-        fail_ci_if_error: true
-        verbose: true
+          fail_ci_if_error: true
+          files: ./coverage.xml
+          flags: unittests
+          name: codecov-umbrella
+          verbose: true
