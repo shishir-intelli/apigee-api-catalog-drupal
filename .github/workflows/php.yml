@@ -60,7 +60,7 @@ jobs:
 
     - name: Checkout Drupal core
       run: |
-        git clone --depth 1 --branch ${{ matrix.drupal-core }} https://github.com/drupal/drupal.git drupal
+        git clone --depth 1 --branch ${{ matrix.drupal-core }} https://github.com/drupal/drupal.git $DRUPAL_ROOT
         mkdir -p drupal/modules/contrib/apigee_api_catalog
         mkdir -p drupal/sites/simpletest/browser_output
   
@@ -92,13 +92,13 @@ jobs:
     # Install drupal using minimal installation profile and enable the module.
     - name: Install Drupal
       run: |
-        cd drupal   
+        cd $DRUPAL_ROOT   
         php -d sendmail_path=$(which true); vendor/bin/drush --yes -v site-install minimal --db-url="$SIMPLETEST_DB"
         vendor/bin/drush rs 8000 &
         
     - name: "PHPCS"
       run: |
-        cd drupal
+        cd $DRUPAL_ROOT
         cp modules/contrib/apigee_api_catalog/phpcs.xml.dist .
         vendor/bin/phpcs --standard=./phpcs.xml.dist modules/contrib/apigee_api_catalog -p -s -n --colors
         composer show > composer.show.txt
@@ -107,7 +107,7 @@ jobs:
       uses: actions/upload-artifact@v3
       with:
         name: composer-${{ matrix.php-version }}-${{ matrix.drupal-core }}-artifact
-        path: drupal/composer.*
+        path: $DRUPAL_ROOT/composer.*
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -130,14 +130,14 @@ jobs:
     - name: "Run PHPUnit"
       if: ${{ matrix.drupal-core != '9.4.x' && matrix.php-version != '8.1' }}
       run: |
-        cd drupal
+        cd $DRUPAL_ROOT
         vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog modules/contrib/apigee_api_catalog
         
     - name: "PHPUnit Test with Code Coverage"
-      working-directory: drupal/modules/contrib/apigee_api_catalog
+      working-directory: $DRUPAL_ROOT/modules/contrib/apigee_api_catalog
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       run: |
-        cd drupal
+        cd $DRUPAL_ROOT
         cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
         vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover modules/contrib/apigee_api_catalog/coverage.xml modules/contrib/apigee_api_catalog
         ls -l modules/contrib/apigee_api_catalog
@@ -147,14 +147,14 @@ jobs:
       uses: actions/upload-artifact@v3
       with:
         name: browser-output-${{ matrix.php-version }}-${{ matrix.drupal-core }}-artifact
-        path: drupal/sites/simpletest/browser_output/*
+        path: $DRUPAL_ROOT/sites/simpletest/browser_output/*
 
     - name: Upload coverage to Codecov
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: drupal/modules/contrib/apigee_api_catalog/coverage.xml
+        files: $DRUPAL_ROOT/modules/contrib/apigee_api_catalog/coverage.xml
         name: codecov-umbrella
         fail_ci_if_error: true
         verbose: true
