@@ -31,4 +31,4 @@ ignore:
   - 'drupal/core' # Ignore the core test directory.
   - 'drupal/sites' # Ignore sub-module test directories.
 fixes:
-  - "/home/runner/work/apigee-api-catalog-drupal/apigee-api-catalog-drupal/drupal/::" # Correct paths
+  - "/home/runner/work/apigee-api-catalog-drupal/apigee-api-catalog-drupal/drupal/modules/contrib/apigee_api_catalog::" # Correct paths
