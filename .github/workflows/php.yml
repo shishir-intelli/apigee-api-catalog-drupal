@@ -114,17 +114,14 @@ jobs:
     - name: "PHPUnit Test"
       if: ${{ matrix.drupal-core != '9.4.x' }}
       run: |
-        ls -l
         cd drupal
-        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog
+        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog modules/contrib/apigee_api_catalog
 
     - name: "PHPUnit Test with Code Coverage"
       if: ${{ matrix.drupal-core == '9.4.x' }}
       run: |
-        ls -l
         cd drupal
-        ls -l
-        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog modules/contrib/apigee_api_catalog --coverage-clover modules/contrib/apigee_api_catalog/coverage.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover modules/contrib/apigee_api_catalog/coverage.xml
 
     - name: Artifacts
       if: failure()
