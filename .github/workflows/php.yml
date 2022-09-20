@@ -104,17 +104,6 @@ jobs:
         name: composer-${{ matrix.php-version }}-${{ matrix.drupal-core }}-artifact
         path: drupal/composer.*
 
-    - name: "PHPUnit unit"
-      run: |
-        cd drupal
-        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --testsuite unit --coverage-clover coverage_unit.xml
-        ls -l
-
-    - name: "PHPUnit kernel"
-      run: |
-        cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite kernel --coverage-clover coverage_kernel.xml
-
     - uses: nanasess/setup-chromedriver@v1
 
     - run: |
@@ -122,15 +111,17 @@ jobs:
         chromedriver --url-base=/wd/hub &
         sudo Xvfb -ac :99 -screen 0 1280x1024x24 > /dev/null 2>&1 & # optional
 
-    - name: "PHPUnit functional javascript"
+    - name: "PHPUnit Test"
+      if: ${{ ${{ matrix.php-version }}-${{ matrix.drupal-core }} !== 'PHP 8.1 | Drupal 9.4.x' }}
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional-javascript --coverage-clover coverage_funjs.xml
+        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog
 
-    - name: "PHPUnit functional"
+    - name: "PHPUnit Test with Code Coverage"
+      if: ${{ ${{ matrix.php-version }}-${{ matrix.drupal-core }} == 'PHP 8.1 | Drupal 9.4.x' }}
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --color --group apigee_api_catalog --testsuite functional --coverage-clover coverage_fun.xml
+        vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog --coverage-clover coverage.xml
 
     - name: Artifacts
       if: failure()
@@ -143,7 +134,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: drupal/coverage_unit.xml,drupal/coverage_kernel.xml,drupal/coverage_funjs.xml,drupal/coverage_fun.xml
+        files: drupal/coverage.xml
         flags: tests
         name: codecov-umbrella
         fail_ci_if_error: true
