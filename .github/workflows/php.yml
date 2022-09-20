@@ -112,7 +112,7 @@ jobs:
         sudo Xvfb -ac :99 -screen 0 1280x1024x24 > /dev/null 2>&1 & # optional
 
     - name: "PHPUnit Test"
-      if: ${{ matrix.drupal-core != '9.4.x' }]
+      if: ${{ matrix.drupal-core != '9.4.x' }}
       run: |
         cd drupal
         vendor/bin/phpunit -c core --verbose --debug --color --group apigee_api_catalog
