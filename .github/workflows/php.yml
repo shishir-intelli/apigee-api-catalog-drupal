@@ -121,7 +121,7 @@ jobs:
       if: ${{ matrix.drupal-core == '9.4.x' }}
       run: |
         cd drupal
-        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover modules/contrib/apigee_api_catalog/coverage.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover modules/contrib/apigee_api_catalog/coverage.xml modules/contrib/apigee_api_catalog
         ls -l modules/contrib/apigee_api_catalog
 
     - name: Artifacts
