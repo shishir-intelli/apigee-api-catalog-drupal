@@ -38,12 +38,18 @@ jobs:
           - "9.4.x"
 
     steps:
+    - name: Set Drupal root
+      run: echo "DRUPAL_ROOT=$HOME/drupal" >> $GITHUB_ENV
+      
+    - name: Set module folder
+      run: echo "MODULE_FOLDER=$DRUPAL_ROOT/modules/contrib/apigee-api-catalog" >> $GITHUB_ENV
 
     - name: Disable deprecations check for PR
       if: github.event_name != 'schedule'
       run: |
         echo "Disable deprecations check"
         echo "SYMFONY_DEPRECATIONS_HELPER=disabled" >> $GITHUB_ENV
+        
     - name: "Install PHP"
       uses: "shivammathur/setup-php@v2"
       with:
@@ -82,18 +88,21 @@ jobs:
         composer config --json extra.patches."drupal/core" '{ "Support entities that are neither content nor config entities": "https://www.drupal.org/files/issues/2020-12-02/3042467-50.patch"}'
         composer update --with-all-dependencies
         composer require --dev phpspec/prophecy-phpunit:^2
+
     # Install drupal using minimal installation profile and enable the module.
     - name: Install Drupal
       run: |
         cd drupal   
         php -d sendmail_path=$(which true); vendor/bin/drush --yes -v site-install minimal --db-url="$SIMPLETEST_DB"
         vendor/bin/drush rs 8000 &
+        
     - name: "PHPCS"
       run: |
         cd drupal
         cp modules/contrib/apigee_api_catalog/phpcs.xml.dist .
         vendor/bin/phpcs --standard=./phpcs.xml.dist modules/contrib/apigee_api_catalog -p -s -n --colors
         composer show > composer.show.txt
+        
     - name: Artifacts
       uses: actions/upload-artifact@v3
       with:
@@ -106,6 +115,17 @@ jobs:
         export DISPLAY=:99
         chromedriver --url-base=/wd/hub &
         sudo Xvfb -ac :99 -screen 0 1280x1024x24 > /dev/null 2>&1 & # optional
+        
+    - name: Run PHPUnit tests
+      run: |
+          cd $DRUPAL_ROOT
+          php -d pcov.directory=$MODULE_FOLDER \
+            vendor/bin/phpunit \
+            --bootstrap $DRUPAL_ROOT/core/tests/bootstrap.php \
+            -c $MODULE_FOLDER/phpunit.xml \
+            --coverage-clover=coverage.xml \
+            $MODULE_FOLDER
+          codecov
         
     - name: "Run PHPUnit"
       if: ${{ matrix.drupal-core != '9.4.x' && matrix.php-version != '8.1' }}
