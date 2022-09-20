@@ -121,7 +121,7 @@ jobs:
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       run: |
         cd drupal
-        cp modules/contrib/apigee_api_catalog/phpunit.xml.dist core/phpunit.xml
+        cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
         vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover modules/contrib/apigee_api_catalog/coverage.xml modules/contrib/apigee_api_catalog
         ls -l modules/contrib/apigee_api_catalog
 
