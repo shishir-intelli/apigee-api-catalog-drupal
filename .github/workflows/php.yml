@@ -128,7 +128,7 @@ jobs:
       run: |
         mkdir tmp
         cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog--coverage-clover tmp/coverage.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover tmp/coverage.xml
 
     - name: Artifacts
       if: failure()
