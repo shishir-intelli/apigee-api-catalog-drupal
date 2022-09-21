@@ -109,7 +109,7 @@ jobs:
       run: |
         cd drupal
         cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog -coverprofile=coverage.xml -covermode=atomic ./...
+        vendor/bin/phpunit -c core --verbose --debug --color --coverage-clover coverage.xml modules/contrib/apigee_api_catalog
         ls -l modules/contrib/apigee_api_catalog
         
     - name: Artifacts
