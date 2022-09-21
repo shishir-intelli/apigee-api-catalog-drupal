@@ -128,7 +128,7 @@ jobs:
       run: |
         mkdir tmp
         cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover coverage.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover modules/apigee_api_catalog/coverage.xml
         ls -l modules/apigee_api_catalog
         
     - name: Artifacts
@@ -143,7 +143,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: coverage.xml
+        files: modules/apigee_api_catalog/coverage.xml
         name: codecov-umbrella
         fail_ci_if_error: true
         verbose: true
