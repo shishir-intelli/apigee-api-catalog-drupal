@@ -114,7 +114,7 @@ jobs:
       uses: actions/upload-artifact@v3
       with:
         name: composer-${{ matrix.php-version }}-${{ matrix.drupal-core }}-artifact
-        path: drupal/composer.*
+        path: composer.*
 
     - uses: nanasess/setup-chromedriver@v1
 
@@ -129,7 +129,7 @@ jobs:
         mkdir tmp
         cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
         vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover coverage.xml
-        ls- l modules/apigee_api_catalog
+        ls -l modules/apigee_api_catalog
         
     - name: Artifacts
       if: failure()
