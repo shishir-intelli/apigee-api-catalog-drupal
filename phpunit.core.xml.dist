@@ -68,11 +68,6 @@
   <filter>
     <whitelist processUncoveredFilesFromWhitelist="true">
       <directory>../modules/apigee_api_catalog</directory>
-      <!-- By definition test classes have no tests. -->
-      <exclude>
-        <directory>../modules/apigee_api_catalog/tests</directory>
-        <directory>../modules/apigee_api_catalog/test_modules</directory>
-      </exclude>
     </whitelist>
   </filter>
 </phpunit>
