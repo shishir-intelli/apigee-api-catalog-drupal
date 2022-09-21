@@ -126,10 +126,11 @@ jobs:
     - name: "PHPUnit Test with Code Coverage"
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       run: |
-        ls -l
         mkdir tmp
-        # cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        # vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover coverage.xml
+        cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover coverage.xml
+        ls -l
+        ls -l modules
 
     - name: Artifacts
       if: failure()
