@@ -67,11 +67,11 @@
   <!-- Filter for coverage reports. -->
   <filter>
     <whitelist processUncoveredFilesFromWhitelist="true">
-      <directory>../modules/contrib/apigee_api_catalog</directory>
+      <directory>../modules/apigee_api_catalog</directory>
       <!-- By definition test classes have no tests. -->
       <exclude>
-        <directory>../modules/contrib/apigee_api_catalog/tests</directory>
-        <directory>../modules/contrib/apigee_api_catalog/test_modules</directory>
+        <directory>../modules/apigee_api_catalog/tests</directory>
+        <directory>../modules/apigee_api_catalog/test_modules</directory>
       </exclude>
     </whitelist>
   </filter>
