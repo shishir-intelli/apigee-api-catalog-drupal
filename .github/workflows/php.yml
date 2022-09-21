@@ -57,8 +57,6 @@ jobs:
   
     - name: Checkout apigee_api_catalog module
       uses: actions/checkout@v3.0.0
-      with:
-        path: drupal/modules/contrib/apigee_api_catalog
 
     - name: "Allow plugins and dev dependencies"
       run: |
@@ -79,18 +77,21 @@ jobs:
         composer config --json extra.patches."drupal/core" '{ "Support entities that are neither content nor config entities": "https://www.drupal.org/files/issues/2020-12-02/3042467-50.patch"}'
         composer update --with-all-dependencies
         composer require --dev phpspec/prophecy-phpunit:^2
+
     # Install drupal using minimal installation profile and enable the module.
     - name: Install Drupal
       run: |
         cd drupal   
         php -d sendmail_path=$(which true); vendor/bin/drush --yes -v site-install minimal --db-url="$SIMPLETEST_DB"
         vendor/bin/drush rs 8000 &
+        
     - name: "PHPCS"
       run: |
         cd drupal
         cp modules/contrib/apigee_api_catalog/phpcs.xml.dist .
         vendor/bin/phpcs --standard=./phpcs.xml.dist modules/contrib/apigee_api_catalog -p -s -n --colors
         composer show > composer.show.txt
+        
     - name: Artifacts
       uses: actions/upload-artifact@v3
       with:
@@ -108,8 +109,9 @@ jobs:
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       run: |
         mkdir tmp
-        cp drupal/modules/contrib/apigee_api_catalog/phpunit.core.xml.dist drupal/core/phpunit.xml
-        drupal/vendor/bin/phpunit -c drupal/core --verbose --debug --color drupal/modules/contrib/apigee_api_catalog --coverage-clover tmp/coverage.xml
+        cd drupal 
+        cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover tmp/coverage.xml
 
     - name: Artifacts
       if: failure()
