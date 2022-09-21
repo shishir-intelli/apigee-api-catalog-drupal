@@ -109,7 +109,7 @@ jobs:
       run: |
         cd drupal
         cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover coverage.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover coverage.xml apigee_api_catalog
 
     - name: Artifacts
       if: failure()
