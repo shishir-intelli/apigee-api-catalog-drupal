@@ -139,7 +139,7 @@ jobs:
       run: |
         cd $DRUPAL_ROOT
         cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover modules/contrib/apigee_api_catalog/coverage.xml modules/contrib/apigee_api_catalog
+        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog -coverprofile=coverage.xml -covermode=atomic ./...
         ls -l modules/contrib/apigee_api_catalog
         
     - name: Artifacts
@@ -154,7 +154,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: $DRUPAL_ROOT/modules/contrib/apigee_api_catalog/coverage.xml
+        files: ./coverage.xml
         name: codecov-umbrella
         fail_ci_if_error: true
         verbose: true
