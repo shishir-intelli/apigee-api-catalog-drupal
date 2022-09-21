@@ -107,9 +107,10 @@ jobs:
     - name: "PHPUnit Test with Code Coverage"
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       run: |
+        mkdir tmp
         cd drupal
         cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover coverage.xml apigee_api_catalog
+        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover ./tmp/coverage.xml
 
     - name: Artifacts
       if: failure()
@@ -123,7 +124,7 @@ jobs:
       uses: codecov/codecov-action@v3
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
-        files: drupal/coverage.xml
+        files: tmp/coverage.xml
         name: codecov-umbrella
         fail_ci_if_error: true
         verbose: true
