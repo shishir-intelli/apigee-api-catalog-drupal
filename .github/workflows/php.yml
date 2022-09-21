@@ -58,7 +58,7 @@ jobs:
     - name: Checkout Drupal core
       run: |
         # git clone --depth 1 --branch ${{ matrix.drupal-core }} https://github.com/drupal/drupal.git drupal
-        mkdir -p modules/contrib/apigee_api_catalog
+        mkdir -p modules/apigee_api_catalog
         mkdir -p sites/simpletest/browser_output
   
     # - name: Checkout apigee_api_catalog module
@@ -129,9 +129,8 @@ jobs:
         mkdir tmp
         cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
         vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover coverage.xml
-        ls -l
-        ls -l modules
-
+        ls- l modules/apigee_api_catalog
+        
     - name: Artifacts
       if: failure()
       uses: actions/upload-artifact@v3
