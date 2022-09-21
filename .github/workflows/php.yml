@@ -50,17 +50,37 @@ jobs:
         extensions: dom, curl, libxml, mbstring, zip, pdo, mysql, pdo_mysql, bcmath, gd, exif, iconv, opcache, imagick
 
     - name: Checkout Drupal core
-      run: |
-        git clone --depth 1 --branch ${{ matrix.drupal-core }} https://github.com/drupal/drupal.git drupal
-        mkdir -p drupal/modules/contrib/apigee_api_catalog
-        mkdir -p drupal/sites/simpletest/browser_output
-  
-    - name: Checkout apigee_api_catalog module
-      uses: actions/checkout@v3.0.0
+      uses: actions/checkout@v2
+      with:
+        repository: drupal/drupal
+        ref: ${{ matrix.drupal-core }}
 
+    - name: Checkout Drupal core
+      run: |
+        # git clone --depth 1 --branch ${{ matrix.drupal-core }} https://github.com/drupal/drupal.git drupal
+        mkdir -p modules/contrib/apigee_api_catalog
+        mkdir -p sites/simpletest/browser_output
+  
+    # - name: Checkout apigee_api_catalog module
+      # uses: actions/checkout@v3.0.0
+    - name: Checkout module
+      uses: actions/checkout@v2
+      with:
+        path: modules/apigee_api_catalog
+
+    - name: Get composer cache directory
+      id: composercache
+      run: echo "::set-output name=dir::$(composer config cache-files-dir)"
+
+    - name: Cache composer dependencies
+      uses: actions/cache@v2
+      with:
+        path: ${{ steps.composercache.outputs.dir }}
+        key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+        restore-keys: ${{ runner.os }}-composer-
+      
     - name: "Allow plugins and dev dependencies"
       run: |
-        cd drupal
         composer config --no-plugins allow-plugins.composer/installers true
         composer config --no-plugins allow-plugins.drupal/core-composer-scaffold true
         composer config --no-plugins allow-plugins.drupal/core-project-message true
@@ -72,7 +92,7 @@ jobs:
         composer config minimum-stability dev
         composer require drupal/rules:3.0.0-alpha7
         composer require wikimedia/composer-merge-plugin
-        composer config --json extra.merge-plugin.require '["modules/contrib/apigee_api_catalog/composer.json"]'
+        composer config --json extra.merge-plugin.require '["modules/apigee_api_catalog/composer.json"]'
         composer config platform.php ${{ matrix.php-version }}
         composer config --json extra.patches."drupal/core" '{ "Support entities that are neither content nor config entities": "https://www.drupal.org/files/issues/2020-12-02/3042467-50.patch"}'
         composer update --with-all-dependencies
@@ -81,15 +101,13 @@ jobs:
     # Install drupal using minimal installation profile and enable the module.
     - name: Install Drupal
       run: |
-        cd drupal   
         php -d sendmail_path=$(which true); vendor/bin/drush --yes -v site-install minimal --db-url="$SIMPLETEST_DB"
         vendor/bin/drush rs 8000 &
         
     - name: "PHPCS"
       run: |
-        cd drupal
-        cp modules/contrib/apigee_api_catalog/phpcs.xml.dist .
-        vendor/bin/phpcs --standard=./phpcs.xml.dist modules/contrib/apigee_api_catalog -p -s -n --colors
+        cp modules/apigee_api_catalog/phpcs.xml.dist .
+        vendor/bin/phpcs --standard=./phpcs.xml.dist modules/apigee_api_catalog -p -s -n --colors
         composer show > composer.show.txt
         
     - name: Artifacts
@@ -109,9 +127,8 @@ jobs:
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       run: |
         mkdir tmp
-        cd drupal 
-        cp modules/contrib/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
-        vendor/bin/phpunit -c core --verbose --debug --color modules/contrib/apigee_api_catalog --coverage-clover tmp/coverage.xml
+        cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
+        vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog--coverage-clover tmp/coverage.xml
 
     - name: Artifacts
       if: failure()
