@@ -15,7 +15,7 @@ env:
   CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 on:
   push:
-    branches: [ 3.x ]
+  pull_request_target:
   schedule:
     - cron: '30 01 * * *'
 
