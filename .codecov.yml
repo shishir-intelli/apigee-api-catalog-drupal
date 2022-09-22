@@ -28,4 +28,4 @@ comment:
   show_carryforward_flags: no
   
 fixes:
-  - "drupal/modules/contrib/apigee_api_catalog::apigee_api_catalog/"
+  - "drupal/modules/contrib/apigee_api_catalog::/"
