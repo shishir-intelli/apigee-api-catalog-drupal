@@ -66,7 +66,7 @@
   </listeners>
   <!-- Filter for coverage reports. -->
   <filter>
-    <whitelist processUncoveredFilesFromWhitelist="true">
+    <whitelist addUncoveredFilesFromWhitelist="true">
       <directory>../modules/contrib/apigee_api_catalog</directory>
       <!-- By definition test classes have no tests. -->
       <exclude>
@@ -75,4 +75,9 @@
       </exclude>
     </whitelist>
   </filter>
+   <!-- Define the results that we need. -->
+  <logging>
+		  <log type="coverage-clover" target="../../reports/phpunit/tests-clover.xml"/>
+    <log type="junit" target="../../reports/phpunit/tests-junit.xml" logIncompleteSkipped="false"/>
+  </logging>
 </phpunit>
