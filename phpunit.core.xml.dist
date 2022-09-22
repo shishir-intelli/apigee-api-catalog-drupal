@@ -64,4 +64,15 @@
     <listener class="Symfony\Bridge\PhpUnit\SymfonyTestsListener">
     </listener>
   </listeners>
+  <!-- Filter for coverage reports. -->
+  <filter>
+    <whitelist processUncoveredFilesFromWhitelist="true">
+      <directory>../modules/contrib/apigee_api_catalog</directory>
+      <!-- By definition test classes have no tests. -->
+      <exclude>
+        <directory>../modules/contrib/apigee_api_catalog/tests</directory>
+        <directory>../modules/contrib/apigee_api_catalog/test_modules</directory>
+      </exclude>
+    </whitelist>
+  </filter>
 </phpunit>
