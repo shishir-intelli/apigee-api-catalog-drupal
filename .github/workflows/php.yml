@@ -127,6 +127,7 @@ jobs:
       if: ${{ matrix.drupal-core == '9.4.x' && matrix.php-version == '8.1' }}
       run: |
         mkdir tmp
+        ls -l
         cp modules/apigee_api_catalog/phpunit.core.xml.dist core/phpunit.xml
         vendor/bin/phpunit -c core --verbose --debug --color modules/apigee_api_catalog --coverage-clover modules/apigee_api_catalog/coverage.xml
         ls -l modules/apigee_api_catalog
