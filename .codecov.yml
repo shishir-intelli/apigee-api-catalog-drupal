@@ -28,5 +28,5 @@ comment:
   show_carryforward_flags: no
   
 fixes:
-  - "/home/runner/work/apigee-api-catalog-drupal/apigee-api-catalog-drupal/drupal/modules/contrib/apigee_api_catalog::" # Correct paths
-  
+  - "drupal/modules/contrib/apigee_api_catalog::apigee_api_catalog/"
+  - "::src/"
